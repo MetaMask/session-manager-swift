@@ -1,6 +1,0 @@
-framework module Pods_Session_Manager_Tests {
-  umbrella header "Pods-Session-Manager_Tests-umbrella.h"
-
-  export *
-  module * { export * }
-}
