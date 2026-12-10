@@ -20,13 +20,14 @@ Torus Session Manager Swift is the SDK that gives you two session modules:
 
 - iOS 14 or above is required
 - macOS 11 or above for Swift Package tests
+- Swift 5.9 tools (Xcode 15+) to consume via SPM
 
 ## Installation
 
 ### Swift Package Manager
 
 ```swift
-.package(url: "https://github.com/Web3Auth/session-manager-swift.git", from: "7.0.2")
+.package(url: "https://github.com/MetaMask/session-manager-swift.git", from: "7.0.2")
 ```
 
 ### CocoaPods
@@ -125,8 +126,7 @@ let session = try StorageManager<MyData>(
 
 ## 🩹 Examples
 
-Checkout the examples for your preferred blockchain and platform in
-our [example repository](https://github.com/Web3Auth/session-manager-swift/tree/master/Example)
+Checkout the iOS example in this repo (`Example/`). From that directory run `pod install`, then open `Session-Manager.xcworkspace`. The example app targets iOS 15; the library still supports iOS 14. Do not commit `Example/Pods`.
 
 ## 💬 Troubleshooting and Discussions
 
