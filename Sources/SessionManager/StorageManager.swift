@@ -2,7 +2,6 @@ import Foundation
 import curveSecp256k1
 
 private let defaultSessionTimeout = 86400
-private let maxSessionTimeout = 30 * 86400
 
 public class StorageManager<T: Codable>: BaseStorageManager<T> {
 
@@ -41,7 +40,7 @@ public class StorageManager<T: Codable>: BaseStorageManager<T> {
         if let sessionNamespace = sessionNamespace {
             self.sessionNamespace = sessionNamespace
         }
-        self.sessionTime = min(sessionTime, maxSessionTimeout)
+        self.sessionTime = sessionTime
         self.allowedOrigin = allowedOrigin ?? "*"
         self.useLocalStorage = useLocalStorage
         super.init()
