@@ -83,22 +83,19 @@ final class StorageManagerTest: XCTestCase {
         XCTAssertEqual(session.sessionTime, 86400)
     }
 
-    func testSessionTimeBelowMaxIsKept() throws {
+    func testSessionTimeIsNotClamped() throws {
         let oneYear = 365 * 86400
-        let session = try StorageManager<SFAModel>(
+        let beyondOneYear = oneYear + 86400
+        let yearSession = try StorageManager<SFAModel>(
             sessionServerBaseUrl: SESSION_SERVER_API_URL,
             sessionTime: oneYear
         )
-        XCTAssertEqual(session.sessionTime, oneYear)
-    }
-
-    func testSessionTimeAboveMaxIsClamped() throws {
-        let oneYear = 365 * 86400
-        let session = try StorageManager<SFAModel>(
+        let beyondSession = try StorageManager<SFAModel>(
             sessionServerBaseUrl: SESSION_SERVER_API_URL,
-            sessionTime: oneYear + 86400
+            sessionTime: beyondOneYear
         )
-        XCTAssertEqual(session.sessionTime, oneYear)
+        XCTAssertEqual(yearSession.sessionTime, oneYear)
+        XCTAssertEqual(beyondSession.sessionTime, beyondOneYear)
     }
 
     func testSessionTimeFromOptionsUsesDefaultWhenUnset() throws {
