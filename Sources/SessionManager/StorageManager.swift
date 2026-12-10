@@ -2,7 +2,7 @@ import Foundation
 import curveSecp256k1
 
 private let defaultSessionTimeout = 86400
-private let maxSessionTimeout = 30 * 86400
+private let maxSessionTimeout = 365 * 86400
 
 public class StorageManager<T: Codable>: BaseStorageManager<T> {
 
