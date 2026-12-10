@@ -1,7 +1,7 @@
 PODS:
   - curvelib.swift (2.0.0)
   - KeychainSwift (20.0.0)
-  - TorusSessionManager (7.0.1):
+  - TorusSessionManager (7.0.2):
     - curvelib.swift (~> 2.0.0)
     - KeychainSwift (~> 20.0.0)
 
@@ -20,7 +20,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   curvelib.swift: b9223e5cac801effed8a5fe8968e952b3fe427a5
   KeychainSwift: 0ce6a4d13f7228054d1a71bb1b500448fb2ab837
-  TorusSessionManager: 835c4915c19ce9d0d59ae620ec3a34694cf394bb
+  TorusSessionManager: 683db4cb937810da940308f3eacbfdc91422a0e6
 
 PODFILE CHECKSUM: 9d6c3f81347c83e6cee3258b952e8e8f19d5ea1d
 

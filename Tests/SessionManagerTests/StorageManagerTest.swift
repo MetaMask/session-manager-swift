@@ -78,6 +78,33 @@ final class StorageManagerTest: XCTestCase {
         }
     }
 
+    func testSessionTimeDefaultIsOneDay() throws {
+        let session = try StorageManager<SFAModel>(sessionServerBaseUrl: SESSION_SERVER_API_URL)
+        XCTAssertEqual(session.sessionTime, 86400)
+    }
+
+    func testSessionTimeIsNotClamped() throws {
+        let oneYear = 365 * 86400
+        let beyondOneYear = oneYear + 86400
+        let yearSession = try StorageManager<SFAModel>(
+            sessionServerBaseUrl: SESSION_SERVER_API_URL,
+            sessionTime: oneYear
+        )
+        let beyondSession = try StorageManager<SFAModel>(
+            sessionServerBaseUrl: SESSION_SERVER_API_URL,
+            sessionTime: beyondOneYear
+        )
+        XCTAssertEqual(yearSession.sessionTime, oneYear)
+        XCTAssertEqual(beyondSession.sessionTime, beyondOneYear)
+    }
+
+    func testSessionTimeFromOptionsUsesDefaultWhenUnset() throws {
+        let session = try StorageManager<SFAModel>(options: StorageManagerOptions(
+            sessionServerBaseUrl: SESSION_SERVER_API_URL
+        ))
+        XCTAssertEqual(session.sessionTime, 86400)
+    }
+
     func testPadHexHelpers() {
         XCTAssertEqual(padHexString("0xabc"), String(repeating: "0", count: 61) + "abc")
         XCTAssertEqual(add0x("aa"), "0xaa")
